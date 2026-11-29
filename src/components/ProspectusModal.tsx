@@ -87,7 +87,7 @@ export const ProspectusModal: React.FC<ProspectusModalProps> = ({ isOpen, onClos
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1 font-semibold">Email Address</label>
+                  <label className="text-xs text-slate-700 dark:text-slate-300 block mb-1 font-semibold">Email Address</label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
@@ -102,7 +102,7 @@ export const ProspectusModal: React.FC<ProspectusModalProps> = ({ isOpen, onClos
                 </div>
 
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1 font-semibold">Phone / WhatsApp</label>
+                  <label className="text-xs text-slate-700 dark:text-slate-300 block mb-1 font-semibold">Phone / WhatsApp</label>
                   <div className="relative">
                     <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
@@ -118,7 +118,7 @@ export const ProspectusModal: React.FC<ProspectusModalProps> = ({ isOpen, onClos
               </div>
 
               <div>
-                <label className="text-xs text-slate-300 block mb-1 font-semibold">Course of Interest</label>
+                <label className="text-xs text-slate-700 dark:text-slate-300 block mb-1 font-semibold">Course of Interest</label>
                 <div className="relative">
                   <BookOpen className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <select
@@ -127,10 +127,11 @@ export const ProspectusModal: React.FC<ProspectusModalProps> = ({ isOpen, onClos
                     className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-blue-500"
                   >
                     <option>All Programs (Comprehensive Prospectus)</option>
-                    <option>Certified Personal Trainer (CPT - L4)</option>
-                    <option>Sports Nutrition & Ergogenics</option>
-                    <option>Master Strength & Conditioning (CSCS Track)</option>
-                    <option>Medical Fitness & Special Populations</option>
+                    <option>Certified Personal Trainer (CPT)</option>
+                    <option>Sports Nutrition & Performance</option>
+                    <option>Strength & Conditioning Specialist</option>
+                    <option>Corrective Exercise & Movement Fundamentals</option>
+                    <option>Applied Biomechanics for Fitness Professionals</option>
                   </select>
                 </div>
               </div>

@@ -39,28 +39,28 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
           {/* Quick Specs */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1">
+              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1 font-medium">
                 <Clock className="w-3.5 h-3.5 text-[#ef3838]" /> Duration
               </div>
               <div className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm">{course.duration}</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1">
+              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1 font-medium">
                 <MapPin className="w-3.5 h-3.5 text-[#2575dc]" /> Format
               </div>
-              <div className="font-semibold text-white text-xs sm:text-sm">{course.mode}</div>
+              <div className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm">{course.mode}</div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1 font-medium">
                 <Award className="w-3.5 h-3.5 text-[#ef3838]" /> Assessment
               </div>
-              <div className="font-semibold text-white text-xs sm:text-sm">{course.assessment}</div>
+              <div className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm">{course.assessment}</div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1 font-medium">
                 <CreditCard className="w-3.5 h-3.5 text-[#2575dc]" /> Program Info
               </div>
               <div className="font-bold text-[#ef3838] text-xs sm:text-sm">{course.price}</div>
@@ -69,24 +69,24 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
 
           {/* Description */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2 flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#2575dc]" /> Program Overview
             </h4>
-            <p className="text-slate-300 leading-relaxed">{course.description}</p>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-normal">{course.description}</p>
           </div>
 
           {/* Detailed Syllabus Modules */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3">
               Comprehensive Syllabus Modules
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {course.syllabus.map((item, i) => (
-                <div key={i} className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                <div key={i} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 flex items-start gap-2.5 shadow-sm">
+                  <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                     {i + 1}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-200">{item}</span>
+                  <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium">{item}</span>
                 </div>
               ))}
             </div>
@@ -94,21 +94,21 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
 
           {/* Eligibility & Outcomes */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-              <h5 className="font-bold text-white text-xs uppercase tracking-wider mb-2 text-[#ef3838]">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h5 className="font-bold text-xs uppercase tracking-wider mb-2 text-[#ef3838]">
                 Eligibility & Prerequisites
               </h5>
-              <p className="text-xs text-slate-300 leading-relaxed">{course.prerequisites}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{course.prerequisites}</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-              <h5 className="font-bold text-white text-xs uppercase tracking-wider mb-2 text-[#2575dc]">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h5 className="font-bold text-xs uppercase tracking-wider mb-2 text-[#2575dc]">
                 Learning Outcomes & Competencies
               </h5>
               <ul className="space-y-1.5">
                 {course.outcomes?.map((outcome, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs text-slate-300">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
                     <span>{outcome}</span>
                   </li>
                 ))}
@@ -118,20 +118,20 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
         </div>
 
         {/* Modal Footer */}
-        <div className="p-5 bg-slate-900 border-t border-slate-800 flex flex-wrap justify-between items-center gap-4">
+        <div className="p-5 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-4">
           <div>
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-slate-500 dark:text-slate-400">
               {course.status === 'active' ? 'Tuition Fee with flexible installment:' : 'Course Status & Admissions:'}
             </div>
-            <div className="text-xl font-extrabold text-white">
-              {course.price} <span className="text-xs font-normal text-slate-400">({course.emi})</span>
+            <div className="text-xl font-extrabold text-slate-900 dark:text-white">
+              {course.price} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({course.emi})</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-colors"
+              className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
             >
               Close
             </button>
@@ -140,7 +140,7 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                 onClose();
                 onEnroll(course.status === 'active' ? course.title : `${course.title} (Pre-Registration Inquiry)`);
               }}
-              className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#ef3838] to-[#2575dc] hover:from-red-600 hover:to-blue-600 shadow-lg shadow-red-500/25 transition-all flex items-center gap-1.5"
+              className="btn-3d-red px-6 py-2.5 rounded-xl text-sm font-bold text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <span>{course.status === 'active' ? 'Enroll in this Course' : 'Pre-Register for Next Batch'}</span>
               <ChevronRight className="w-4 h-4" />
