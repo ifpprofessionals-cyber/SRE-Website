@@ -3,7 +3,6 @@ import {
   Mail, 
   Phone, 
   Clock, 
-  Send, 
   CheckCircle2, 
   Building, 
   PhoneCall,
@@ -24,9 +23,9 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
     name: '',
     email: '',
     phone: '',
-    program: selectedProgram || 'Certified Personal Trainer (CPT - Level 4)',
-    mode: 'Hybrid (Classroom Labs + Online)',
-    center: 'Mumbai Central Campus',
+    program: selectedProgram || 'Certified Personal Trainer (CPT)',
+    mode: 'Call Back Request',
+    center: 'West Bengal',
     message: ''
   });
 
@@ -36,10 +35,24 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
   // Deployed Google Apps Script Web App for Tab 1: Counseling Leads
   const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxW-8xyLDVZlFZUChkH283jHChl6GgSoJgJkD3CgXV8HUMMKgq7MZJmMhIBJbrpcZG9/exec';
 
-  // Sync if selectedProgram changes from props
+  // Sync if selectedProgram changes from props and normalize to dropdown options
   React.useEffect(() => {
     if (selectedProgram) {
-      setFormData(prev => ({ ...prev, program: selectedProgram }));
+      if (selectedProgram.includes('Certified Personal Trainer') || selectedProgram.includes('CPT')) {
+        setFormData(prev => ({ ...prev, program: 'Certified Personal Trainer (CPT)' }));
+      } else if (selectedProgram.includes('Sports Nutrition')) {
+        setFormData(prev => ({ ...prev, program: 'Sports Nutrition & Performance (Coming Soon)' }));
+      } else if (selectedProgram.includes('Strength & Conditioning')) {
+        setFormData(prev => ({ ...prev, program: 'Strength & Conditioning Specialist (Coming Soon)' }));
+      } else if (selectedProgram.includes('Corrective Exercise')) {
+        setFormData(prev => ({ ...prev, program: 'Corrective Exercise & Movement Fundamentals (Coming Soon)' }));
+      } else if (selectedProgram.includes('Biomechanics')) {
+        setFormData(prev => ({ ...prev, program: 'Applied Biomechanics for Fitness Professionals (Coming Soon)' }));
+      } else if (selectedProgram.includes('Youth')) {
+        setFormData(prev => ({ ...prev, program: 'Youth & Long-Term Athletic Development (Coming Soon)' }));
+      } else {
+        setFormData(prev => ({ ...prev, program: selectedProgram }));
+      }
     }
   }, [selectedProgram]);
 
@@ -93,19 +106,19 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
   ];
 
   return (
-    <section id="contact" className="py-24 bg-[#070b16]/35 backdrop-blur-[1px] relative border-t border-slate-800/50">
+    <section id="contact" className="py-24 bg-slate-100/60 dark:bg-[#070b16]/35 backdrop-blur-[2px] relative border-t border-slate-200 dark:border-slate-800/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-800/60 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-16 p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-transparent backdrop-blur-md border border-white/80 dark:border-transparent shadow-xl dark:shadow-none transition-all">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-950/70 dark:border-blue-800/60 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
             <Mail className="w-3.5 h-3.5 text-[#ef3838]" />
             Admissions & Academic Counsel
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight font-heading drop-shadow-sm dark:drop-shadow-md">
             Begin Your Professional Fitness Education
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-400 leading-relaxed font-normal">
             Speak directly with an Academic Advisor to discuss syllabus depth, lab scheduling, installment plans, and career placement trajectories.
           </p>
         </AnimateOnScroll>
@@ -123,36 +136,36 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
                   <div className="w-16 h-16 rounded-full bg-blue-500/20 border border-blue-400/40 text-[#2575dc] flex items-center justify-center mx-auto mb-2">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-white font-heading">
-                    Admission Inquiry Received!
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white font-heading">
+                    Call Back Request Received!
                   </h3>
-                  <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                    Thank you, <span className="text-blue-400 font-semibold">{formData.name}</span>. An Academic Program Coordinator from <span className="text-white font-semibold">SRE Fitness Academy</span> will contact you within 4 business hours with the detailed curriculum brochure and fee structure for{' '}
-                    <span className="text-[#ef3838] font-medium">{formData.program}</span>.
+                  <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
+                    Thank you, <span className="text-blue-600 dark:text-blue-400 font-semibold">{formData.name}</span>. An Academic Program Advisor from <span className="text-slate-900 dark:text-white font-semibold">SRE Fitness Academy</span> will call you back shortly regarding{' '}
+                    <span className="text-[#ef3838] font-semibold">{formData.program}</span> for <span className="text-blue-600 dark:text-blue-400 font-semibold">{formData.center}</span>.
                   </p>
                   <div className="pt-4">
                     <button
                       onClick={() => setSubmitted(false)}
-                      className="px-6 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition-colors"
+                      className="px-6 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors"
                     >
-                      Submit Another Inquiry
+                      Submit Another Call Back Request
                     </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="border-b border-slate-800/80 pb-4 mb-5">
-                    <h3 className="text-xl font-bold text-white font-heading">
-                      Request Academic Counseling & Prospectus
+                  <div className="border-b border-slate-200 dark:border-slate-800/80 pb-4 mb-5">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white font-heading">
+                      Call Back Form
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1">
-                      No commitment required. Download comprehensive batch schedules and syllabus outlines.
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                      Leave your details below and an SRE academic advisor will call you back to assist with course details, batch schedules, and fee structures.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                         Full Legal Name *
                       </label>
                       <input
@@ -166,7 +179,7 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -182,7 +195,7 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                         Contact / WhatsApp Number *
                       </label>
                       <input
@@ -196,67 +209,54 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Program of Interest *
-                      </label>
-                      <select
-                        value={formData.program}
-                        onChange={(e) => setFormData({ ...formData, program: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
-                      >
-                        <option value="Certified Personal Trainer (CPT - Level 4)">Certified Personal Trainer (CPT - Level 4)</option>
-                        <option value="Advanced Diploma in Sports Nutrition & Ergogenics">Advanced Diploma in Sports Nutrition</option>
-                        <option value="Master Strength & Conditioning Specialist (CSCS Track)">Strength & Conditioning (CSCS Track)</option>
-                        <option value="Medical Fitness & Special Populations Specialist">Medical Fitness Specialist</option>
-                        <option value="Functional Biomechanics & Corrective Exercise">Biomechanics & Corrective Exercise</option>
-                        <option value="Institutional / Corporate Training">Enterprise / Gym Staff Training</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Preferred Study Format
-                      </label>
-                      <select
-                        value={formData.mode}
-                        onChange={(e) => setFormData({ ...formData, mode: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
-                      >
-                        <option value="Hybrid (Classroom Labs + Online)">Hybrid (Classroom Labs + Online)</option>
-                        <option value="Weekend Practical Intensive">Weekend Practical Intensive</option>
-                        <option value="100% Live Virtual Classroom">100% Live Virtual Classroom</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Preferred Practical Lab Hub
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        Preferred Location *
                       </label>
                       <select
                         value={formData.center}
                         onChange={(e) => setFormData({ ...formData, center: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
                       >
-                        <option value="Mumbai Central Campus">Mumbai Central Campus (BKC)</option>
-                        <option value="Bengaluru Lab Hub">Bengaluru Lab Hub (Indiranagar)</option>
-                        <option value="Delhi NCR S&C Facility">Delhi NCR Facility (Gurugram)</option>
-                        <option value="Pune Practical Studio">Pune Practical Studio</option>
-                        <option value="Hyderabad Regional Hub">Hyderabad Regional Hub</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Odisha">Odisha</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Your Career Goals or Background Questions (Optional)
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      Program of Interest *
+                    </label>
+                    <select
+                      value={formData.program}
+                      onChange={(e) => setFormData({ ...formData, program: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
+                    >
+                      <optgroup label="Active Courses (Admissions Open)">
+                        <option value="Certified Personal Trainer (CPT)">Certified Personal Trainer (CPT)</option>
+                      </optgroup>
+                      <optgroup label="Upcoming Courses (Coming Soon)">
+                        <option value="Sports Nutrition & Performance (Coming Soon)">Sports Nutrition & Performance (Coming Soon)</option>
+                        <option value="Strength & Conditioning Specialist (Coming Soon)">Strength & Conditioning Specialist (Coming Soon)</option>
+                        <option value="Corrective Exercise & Movement Fundamentals (Coming Soon)">Corrective Exercise & Movement Fundamentals (Coming Soon)</option>
+                        <option value="Applied Biomechanics for Fitness Professionals (Coming Soon)">Applied Biomechanics for Fitness Professionals (Coming Soon)</option>
+                        <option value="Youth & Long-Term Athletic Development (Coming Soon)">Youth & Long-Term Athletic Development (Coming Soon)</option>
+                      </optgroup>
+                      <optgroup label="Other Options">
+                        <option value="Others (General Inquiry / Multiple Courses)">Others (General Inquiry / Multiple Courses)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      Reason for Callback / Inquiry Context (Optional)
                     </label>
                     <textarea
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell us about your fitness background, current profession, or questions regarding EMI & syllabus..."
+                      placeholder="Tell us why you are requesting a callback, your questions regarding courses, EMI & fee structures, or specific guidance you need..."
                       className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
                     ></textarea>
                   </div>
@@ -269,18 +269,18 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 text-white animate-spin" />
-                        <span>Logging Inquiry with Admissions Desk...</span>
+                        <span>Submitting Call Back Request...</span>
                       </>
                     ) : (
                       <>
-                        <Send className="w-4 h-4 text-white" />
-                        <span>Submit Application / Request Academic Call</span>
+                        <PhoneCall className="w-4 h-4 text-white" />
+                        <span>Request a Call Back</span>
                       </>
                     )}
                   </button>
 
-                  <div className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-2 pt-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400 text-center flex items-center justify-center gap-2 pt-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-500" />
                     <span>Your privacy is protected. No spam or aggressive sales calls.</span>
                   </div>
                 </form>
@@ -292,38 +292,38 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
           <AnimateOnScroll animation="swipe-in-right" delay={150} className="lg:col-span-5 space-y-6">
             
             {/* Quick Contact Card */}
-            <div className="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-4">
-              <h3 className="text-lg font-bold text-white font-heading flex items-center gap-2">
+            <div className="p-6 rounded-3xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-md space-y-4">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading flex items-center gap-2">
                 <PhoneCall className="w-5 h-5 text-[#ef3838]" />
                 Direct Registrar Desk
               </h3>
 
               <div className="space-y-3 text-xs sm:text-sm">
-                <div className="flex items-start gap-3 text-slate-300">
+                <div className="flex items-start gap-3 text-slate-600 dark:text-slate-300">
                   <Phone className="w-4 h-4 text-[#2575dc] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-semibold text-white">Toll-Free Admissions Desk:</div>
-                    <div className="text-slate-300 font-mono">+91 (022) 4890-5500</div>
-                    <div className="text-xs text-slate-400">Student WhatsApp: +91 98200 45678</div>
+                    <div className="font-semibold text-slate-900 dark:text-white">Toll-Free Admissions Desk:</div>
+                    <div className="text-slate-600 dark:text-slate-300 font-mono">+91 (022) 4890-5500</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">Student WhatsApp: +91 98200 45678</div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-slate-300">
+                <div className="flex items-start gap-3 text-slate-600 dark:text-slate-300">
                   <Mail className="w-4 h-4 text-[#ef3838] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-semibold text-white">Official Registrar Inquiries:</div>
-                    <a href="mailto:admissions@sreacademy.org" className="text-blue-400 hover:underline">
+                    <div className="font-semibold text-slate-900 dark:text-white">Official Registrar Inquiries:</div>
+                    <a href="mailto:admissions@sreacademy.org" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline">
                       admissions@sreacademy.org
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-slate-300">
+                <div className="flex items-start gap-3 text-slate-600 dark:text-slate-300">
                   <Clock className="w-4 h-4 text-[#2575dc] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-semibold text-white">Advisory Office Hours:</div>
-                    <div className="text-slate-300">Mon - Sat: 9:00 AM – 7:30 PM (IST)</div>
-                    <div className="text-xs text-slate-400">Sunday: Closed (Practical Exams Only)</div>
+                    <div className="font-semibold text-slate-900 dark:text-white">Advisory Office Hours:</div>
+                    <div className="text-slate-600 dark:text-slate-300">Mon - Sat: 9:00 AM – 7:30 PM (IST)</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">Sunday: Closed (Practical Exams Only)</div>
                   </div>
                 </div>
               </div>
@@ -331,23 +331,23 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
 
             {/* Campus Testing Hubs */}
             <div className="space-y-3">
-              <h4 className="text-sm font-bold text-slate-300 uppercase tracking-wider px-1">
+              <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider px-1">
                 Practical Training & Examination Hubs
               </h4>
 
               {campuses.map((camp, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-2xl bg-[#090e1c] border border-slate-800/90 text-xs hover:border-blue-500/40 transition-colors"
+                  className="p-4 rounded-2xl bg-white dark:bg-[#090e1c] border border-slate-200 dark:border-slate-800/90 shadow-sm text-xs hover:border-blue-500/40 transition-colors"
                 >
-                  <div className="font-bold text-white flex items-center gap-2">
+                  <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Building className={`w-4 h-4 ${idx % 2 === 0 ? 'text-[#ef3838]' : 'text-[#2575dc]'}`} />
                     {camp.city}
                   </div>
-                  <div className="text-slate-400 mt-1.5 leading-relaxed">
+                  <div className="text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
                     {camp.address}
                   </div>
-                  <div className="text-slate-400 font-mono mt-2 text-[11px]">
+                  <div className="text-slate-500 dark:text-slate-400 font-mono mt-2 text-[11px]">
                     Direct: {camp.phone}
                   </div>
                 </div>
@@ -360,32 +360,32 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
 
         {/* Flexible Student Installment Policy */}
         <AnimateOnScroll animation="fly-in-up" delay={200} className="mt-16">
-          <Card3D glowColor="dual" intensity={10} depth={20} className="rounded-3xl glass-panel-3d p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-slate-800">
+          <Card3D glowColor="dual" intensity={10} depth={20} className="rounded-3xl glass-panel-3d p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-slate-200 dark:border-slate-800">
             {/* Background glowing ambient element */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-red-500/5 rounded-full blur-[100px] pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="relative z-10">
               {/* Header */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-6 mb-8">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-6 mb-8">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/70 border border-blue-800/60 text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:border-blue-800/60 dark:text-blue-400 border border-blue-200 text-xs font-bold uppercase tracking-wider mb-2">
                     <CreditCard className="w-3.5 h-3.5 text-[#ef3838]" />
                     FLEXIBLE TUITION & ADMISSION POLICY
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-white font-heading">
+                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-heading">
                     Flexible Student Installment Plan
                   </h3>
-                  <p className="text-sm text-slate-300 mt-1 max-w-2xl font-normal">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl font-normal">
                     We believe financial constraints should never stand in the way of high-quality fitness education. SRE provides structured, interest-free installment options directly from the academy.
                   </p>
                 </div>
 
-                <div className="shrink-0 flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 px-4 py-2.5 rounded-2xl">
-                  <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+                <div className="shrink-0 flex items-center gap-2 bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 px-4 py-2.5 rounded-2xl shadow-sm">
+                  <ShieldCheck className="w-5 h-5 text-emerald-500 dark:text-emerald-400 shrink-0" />
                   <div className="text-left">
-                    <div className="text-[11px] text-slate-400 font-semibold uppercase">Payment Mode</div>
-                    <div className="text-xs font-bold text-white">Direct Academy Installments</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase">Payment Mode</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Direct Academy Installments</div>
                   </div>
                 </div>
               </div>
@@ -394,40 +394,40 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 
                 {/* Step 1 */}
-                <div className="p-6 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-red-500/40 transition-all group">
+                <div className="p-6 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 hover:border-red-500/40 shadow-sm transition-all group">
                   <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/30 text-[#ef3838] flex items-center justify-center font-black text-sm mb-4 group-hover:scale-105 transition-transform">
                     01
                   </div>
-                  <h4 className="text-lg font-bold text-white mb-2 font-heading">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-heading">
                     Initial Token Admission Fee
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     Pay only a small nominal token amount of the total course fee at the time of enrollment to lock in your seat, allocate batch slots, and receive immediate LMS & study portal access.
                   </p>
                 </div>
 
                 {/* Step 2 */}
-                <div className="p-6 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-blue-500/40 transition-all group">
+                <div className="p-6 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 hover:border-blue-500/40 shadow-sm transition-all group">
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 text-[#2575dc] flex items-center justify-center font-black text-sm mb-4 group-hover:scale-105 transition-transform">
                     02
                   </div>
-                  <h4 className="text-lg font-bold text-white mb-2 font-heading">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-heading">
                     3 to 5 Flexible Installments
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     Distribute the remaining balance across <strong>3 to 5 convenient monthly installments</strong> over a period of <strong>3 to 4 months</strong> with zero interest or third-party bank loan burden.
                   </p>
                 </div>
 
                 {/* Step 3 */}
-                <div className="p-6 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-amber-500/40 transition-all group">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-black text-sm mb-4 group-hover:scale-105 transition-transform">
+                <div className="p-6 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 hover:border-amber-500/40 shadow-sm transition-all group">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400 flex items-center justify-center font-black text-sm mb-4 group-hover:scale-105 transition-transform">
                     03
                   </div>
-                  <h4 className="text-lg font-bold text-white mb-2 font-heading">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-heading">
                     Clearance Before Certification
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     All tuition dues and installment balances <strong>must be 100% cleared</strong> prior to the final examination assessment and official certificate dispatch.
                   </p>
                 </div>
@@ -435,11 +435,11 @@ export const Contact: React.FC<ContactProps> = ({ selectedProgram }) => {
               </div>
 
               {/* Mandatory Notice & Counselor Contact Box */}
-              <div className="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-red-50/80 dark:bg-red-950/20 border border-red-200 dark:border-red-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-[#ef3838] shrink-0 mt-0.5" />
-                  <div className="text-xs text-slate-300">
-                    <strong className="text-white">Academy Policy Notice:</strong> Practical examination scheduling and issuance of the accredited diploma/certificate requires complete fee clearance without exception. Custom installment dates can be arranged upon request.
+                  <div className="text-xs text-slate-700 dark:text-slate-300">
+                    <strong className="text-slate-900 dark:text-white">Academy Policy Notice:</strong> Practical examination scheduling and issuance of the accredited diploma/certificate requires complete fee clearance without exception. Custom installment dates can be arranged upon request.
                   </div>
                 </div>
 

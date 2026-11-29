@@ -181,19 +181,19 @@ startxref
   };
 
   return (
-    <section id="resources" className="py-24 bg-[#070b16]/35 backdrop-blur-[1px] relative border-t border-slate-800/50">
+    <section id="resources" className="py-24 bg-slate-100/60 dark:bg-[#070b16]/35 backdrop-blur-[2px] relative border-t border-slate-200 dark:border-slate-800/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-800/60 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-16 p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-transparent backdrop-blur-md border border-white/80 dark:border-transparent shadow-xl dark:shadow-none transition-all">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-950/70 dark:border-blue-800/60 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
             <BookOpen className="w-3.5 h-3.5 text-[#ef3838]" />
             Academic Repository & Diagnostic Tools
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight font-heading drop-shadow-sm dark:drop-shadow-md">
             Evidence-Based Resources & Tools
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-400 leading-relaxed font-normal">
             Instant diagnostic coaching calculators, sports science whitepapers, assessment checklists, and admission guidance for clients and fitness practitioners.
           </p>
         </AnimateOnScroll>
@@ -204,11 +204,11 @@ startxref
           {/* Free Resources & Whitepapers (Left 7 cols) */}
           <AnimateOnScroll animation="swipe-in-left" delay={100} className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xl font-bold text-white font-heading flex items-center gap-2">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white font-heading flex items-center gap-2">
                 <FileText className="w-5 h-5 text-[#2575dc]" />
                 Free Academic Whitepapers & Tools
               </h3>
-              <span className="text-xs text-blue-400 font-semibold">Direct 1-Click Download</span>
+              <span className="text-xs text-blue-600 dark:text-blue-400 font-semibold">Direct 1-Click Download</span>
             </div>
 
             {resourcesList.map((paper) => (
@@ -259,13 +259,13 @@ startxref
             <Card3D glowColor="dual" intensity={10} depth={22} className="sticky top-28 rounded-3xl glass-panel-3d p-7 shadow-3d-floating">
               
               {/* Tool Selection Tabs */}
-              <div className="flex items-center gap-1.5 p-1.5 bg-slate-950/80 rounded-2xl border border-slate-800 mb-6 overflow-x-auto shadow-inner">
+              <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-950/80 rounded-2xl border border-slate-200 dark:border-slate-800 mb-6 overflow-x-auto shadow-inner">
                 <button
                   onClick={() => setActiveTool('1rm')}
                   className={`flex-1 min-w-[70px] py-2 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                     activeTool === '1rm'
                       ? 'btn-3d-red text-white'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <Calculator className="w-3.5 h-3.5" />
@@ -276,7 +276,7 @@ startxref
                   className={`flex-1 min-w-[85px] py-2 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                     activeTool === 'bmr'
                       ? 'btn-3d-blue text-white'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <Flame className="w-3.5 h-3.5" />
@@ -287,7 +287,7 @@ startxref
                   className={`flex-1 min-w-[90px] py-2 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                     activeTool === 'heart-rate'
                       ? 'btn-3d-red text-white'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <HeartPulse className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ startxref
                   className={`flex-1 min-w-[70px] py-2 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                     activeTool === 'ffmi'
                       ? 'btn-3d-blue text-white'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <Scale className="w-3.5 h-3.5" />
@@ -606,11 +606,11 @@ startxref
         {/* Academic FAQs Accordion */}
         <div className="max-w-4xl mx-auto">
           <AnimateOnScroll animation="fly-in-up" className="text-center mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/80 text-blue-400 text-xs font-semibold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 dark:bg-slate-800/80 dark:text-blue-400 dark:border-slate-700 text-xs font-bold mb-2 shadow-sm">
               <HelpCircle className="w-3.5 h-3.5 text-[#ef3838]" />
               Frequently Asked Questions
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white font-heading">
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">
               Admissions, Accreditations & Examination FAQs
             </h3>
           </AnimateOnScroll>
@@ -620,21 +620,21 @@ startxref
               const isOpen = openFaqIndex === idx;
               return (
                 <AnimateOnScroll key={idx} animation="fly-in-up" delay={idx * 60}>
-                  <div className="rounded-2xl bg-slate-900/60 border border-slate-800/90 overflow-hidden transition-colors">
+                  <div className="rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/90 shadow-sm overflow-hidden transition-colors">
                     <button
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="w-full p-5 text-left flex justify-between items-center gap-4 hover:bg-slate-800/40 transition-colors"
+                      className="w-full p-5 text-left flex justify-between items-center gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                     >
-                      <span className="font-bold text-white text-sm sm:text-base font-heading">
+                      <span className="font-bold text-slate-900 dark:text-white text-sm sm:text-base font-heading">
                         {faq.q}
                       </span>
-                      <span className="p-1 rounded-lg bg-slate-800 text-slate-300 shrink-0">
+                      <span className="p-1.5 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 shrink-0">
                         {isOpen ? <ChevronUp className="w-4 h-4 text-[#ef3838]" /> : <ChevronDown className="w-4 h-4 text-[#2575dc]" />}
                       </span>
                     </button>
 
                     {isOpen && (
-                      <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+                      <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-3">
                         {faq.a}
                       </div>
                     )}

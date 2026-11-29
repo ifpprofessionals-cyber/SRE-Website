@@ -197,3 +197,169 @@ export const COURSES_DATA: Course[] = [
     popular: false
   }
 ];
+
+// Published Google Sheet CSV URL for Courses & Programs
+export const COURSES_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT917BT4WdBz-xtQCNg2Tu4_SQqVv6w0KFFSzg3A-R2yYtPIzG-t4JoOqjwr9kl3TKFD8lOCAr0S0iS/pub?gid=94770895&single=true&output=csv';
+
+/**
+ * Lightweight CSV parser for parsing Google Sheet rows for Courses
+ */
+export function parseCoursesCSV(csvText: string): Course[] {
+  const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
+  if (lines.length <= 1) return [];
+
+  // Parse header
+  const headers = parseCSVLine(lines[0]).map(h => h.trim().toLowerCase());
+  const courses: Course[] = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const row = parseCSVLine(lines[i]);
+    if (row.length === 0 || !row[0]) continue;
+
+    const rowObj: Record<string, string> = {};
+    headers.forEach((header, index) => {
+      rowObj[header] = row[index] || '';
+    });
+
+    const title = rowObj['course title'] || rowObj['title'] || rowObj['name'] || rowObj['course'] || '';
+    if (!title) continue;
+
+    // Parse status
+    const statusRaw = (rowObj['status'] || '').toLowerCase();
+    const status: Course['status'] = (statusRaw.includes('active') || statusRaw.includes('open') || statusRaw.includes('live')) 
+      ? 'active' 
+      : 'coming-soon';
+
+    // Parse category
+    const catRaw = (rowObj['category'] || '').toLowerCase();
+    let category: Course['category'] = 'personal-training';
+    let categoryLabel = 'PERSONAL TRAINING';
+
+    if (catRaw.includes('nutrition') || catRaw.includes('diet')) {
+      category = 'nutrition';
+      categoryLabel = 'SPORTS NUTRITION';
+    } else if (catRaw.includes('strength') || catRaw.includes('conditioning') || catRaw.includes('s&c') || catRaw.includes('athletic')) {
+      category = 'strength';
+      categoryLabel = 'STRENGTH & CONDITIONING';
+    } else if (catRaw.includes('corrective') || catRaw.includes('biomechanic') || catRaw.includes('rehab') || catRaw.includes('special')) {
+      category = 'special-populations';
+      categoryLabel = 'CORRECTIVE EXERCISE';
+    }
+
+    // Parse languages
+    const langRaw = rowObj['languages'] || rowObj['language'] || '';
+    let languages: string[] = ['English', 'Hindi (हिंदी)', 'Marathi (मराठी)', 'Hinglish'];
+    if (langRaw.includes(',')) {
+      languages = langRaw.split(',').map(l => l.trim()).filter(Boolean);
+    } else if (langRaw.trim()) {
+      languages = [langRaw.trim()];
+    }
+
+    // Parse badge
+    const badge = rowObj['badge'] || (
+      status === 'active' 
+        ? `ACTIVE ADMISSIONS • ${languages.length} LANGUAGES` 
+        : 'COMING SOON'
+    );
+
+    // Parse duration & mode
+    const duration = rowObj['duration'] || (status === 'active' ? '4 Months (Theory + Practical Labs)' : 'Refer to upcoming course schedule');
+    const mode = rowObj['study mode'] || rowObj['mode'] || 'Hybrid (Classroom Labs + Online)';
+    const assessment = rowObj['assessment'] || 'Practical Floor Assessment & Theory Exam';
+
+    // Parse description
+    const description = rowObj['description'] || rowObj['overview'] || rowObj['about'] || 'Build evidence-informed fitness coaching literacy and practical application skills through structured curriculum.';
+
+    // Parse syllabus
+    const rawSyllabus = rowObj['syllabus topics'] || rowObj['syllabus'] || rowObj['curriculum'] || '';
+    let syllabus: string[] = [];
+    if (rawSyllabus.includes('|')) {
+      syllabus = rawSyllabus.split('|').map(s => s.trim()).filter(Boolean);
+    } else if (rawSyllabus.includes('\n')) {
+      syllabus = rawSyllabus.split('\n').map(s => s.trim()).filter(Boolean);
+    } else if (rawSyllabus.includes(',')) {
+      syllabus = rawSyllabus.split(',').map(s => s.trim()).filter(Boolean);
+    } else if (rawSyllabus.trim()) {
+      syllabus = [rawSyllabus.trim()];
+    }
+    if (syllabus.length === 0) {
+      syllabus = [
+        'Functional Anatomy & Exercise Physiology',
+        'Fitness Assessment & Goal Setting',
+        'Resistance Training & Exercise Technique',
+        'Training Program Design & Progression',
+        'Client Communication & Professional Practice'
+      ];
+    }
+
+    // Parse outcomes
+    const rawOutcomes = rowObj['key outcomes'] || rowObj['outcomes'] || rowObj['learning outcomes'] || '';
+    let outcomes: string[] | undefined = undefined;
+    if (rawOutcomes.includes('|')) {
+      outcomes = rawOutcomes.split('|').map(o => o.trim()).filter(Boolean);
+    } else if (rawOutcomes.includes('\n')) {
+      outcomes = rawOutcomes.split('\n').map(o => o.trim()).filter(Boolean);
+    } else if (rawOutcomes.includes(',')) {
+      outcomes = rawOutcomes.split(',').map(o => o.trim()).filter(Boolean);
+    } else if (rawOutcomes.trim()) {
+      outcomes = [rawOutcomes.trim()];
+    }
+
+    const prerequisites = rowObj['prerequisites'] || rowObj['eligibility'] || 'Open to aspiring and practicing fitness professionals (No prior degree required)';
+    const price = rowObj['fee / installment info'] || rowObj['fee'] || rowObj['price'] || (status === 'active' ? 'Flexible Installment Options' : 'Launching Soon');
+    const emi = rowObj['installment / emi plan'] || rowObj['emi'] || (status === 'active' ? 'Token fee + 3-5 installments over 3-4 months' : 'Pre-register for early batch access');
+    
+    const popularRaw = (rowObj['popular / featured'] || rowObj['popular'] || '').toLowerCase();
+    const popular = popularRaw === 'yes' || popularRaw === 'true' || popularRaw === '1';
+
+    const batchStatus = rowObj['batch status'] || rowObj['batch'] || (status === 'active' ? 'Live Admissions Open' : 'Pre-Registrations Open');
+
+    courses.push({
+      id: `course-${i}`,
+      title,
+      category,
+      categoryLabel,
+      badge,
+      duration,
+      mode,
+      assessment,
+      description,
+      syllabus,
+      prerequisites,
+      outcomes,
+      price,
+      emi,
+      popular,
+      status,
+      languages,
+      batchStatus
+    });
+  }
+
+  return courses;
+}
+
+function parseCSVLine(line: string): string[] {
+  const result: string[] = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (char === ',' && !inQuotes) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}

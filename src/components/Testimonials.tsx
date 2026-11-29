@@ -110,19 +110,19 @@ export const Testimonials: React.FC = () => {
   const active = testimonialsList[currentIndex] || testimonialsList[0];
 
   return (
-    <section id="testimonials" className="py-24 bg-[#070b16]/35 backdrop-blur-[1px] relative border-t border-slate-800/50">
+    <section id="testimonials" className="py-24 bg-slate-100/60 dark:bg-[#070b16]/35 backdrop-blur-[2px] relative border-t border-slate-200 dark:border-slate-800/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-800/60 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-16 p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-transparent backdrop-blur-md border border-white/80 dark:border-transparent shadow-xl dark:shadow-none transition-all">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-950/70 dark:border-blue-800/60 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
             <TrendingUp className="w-3.5 h-3.5 text-[#ef3838]" />
             ALUMNI JOURNEYS & PROFESSIONAL GROWTH
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight font-heading drop-shadow-sm dark:drop-shadow-md">
             Building Careers in Fitness & Sports Science
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-400 leading-relaxed font-normal">
             Every fitness career begins with a commitment to learning and growth. Explore how knowledge, practical skills, and continued professional development can help learners pursue opportunities across personal training, strength and conditioning, sports performance, and the wider fitness industry.
           </p>
         </AnimateOnScroll>
@@ -182,34 +182,34 @@ export const Testimonials: React.FC = () => {
                     {active.highlightBadge} • {active.communityBatch}
                   </div>
 
-                  <blockquote className="text-lg sm:text-2xl font-medium text-slate-100 leading-relaxed italic">
+                  <blockquote className="text-lg sm:text-2xl font-medium text-slate-800 dark:text-slate-100 leading-relaxed italic">
                     &ldquo;{active.quote}&rdquo;
                   </blockquote>
 
-                  <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-xs sm:text-sm text-slate-300 flex items-start gap-3 leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <div className="p-4 rounded-2xl bg-slate-100/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 text-xs sm:text-sm text-slate-700 dark:text-slate-300 flex items-start gap-3 leading-relaxed shadow-sm">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-white">Alumni Journey: </strong>
+                      <strong className="text-slate-950 dark:text-white">Alumni Journey: </strong>
                       Every professional journey is different. Build your knowledge, strengthen your practical skills, and continue developing towards your career goals.
                     </div>
                   </div>
 
                   {/* Navigation Controls */}
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-800/80">
-                    <div className="text-xs text-slate-400">
-                      Alumni Spotlight <span className="font-bold text-white">{currentIndex + 1}</span> of {testimonials.length}
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                      Alumni Spotlight <span className="font-bold text-slate-900 dark:text-white">{currentIndex + 1}</span> of {testimonials.length}
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={prev}
-                        className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition-all active:scale-95"
+                        className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white dark:border-slate-700 transition-all active:scale-95 shadow-sm"
                         aria-label="Previous Testimonial"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
                         onClick={next}
-                        className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition-all active:scale-95"
+                        className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white dark:border-slate-700 transition-all active:scale-95 shadow-sm"
                         aria-label="Next Testimonial"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -230,24 +230,24 @@ export const Testimonials: React.FC = () => {
               onClick={() => setCurrentIndex(idx)}
               className={`p-4 rounded-2xl text-left border transition-all duration-200 ${
                 currentIndex === idx
-                  ? 'bg-slate-900 border-blue-500/80 shadow-lg shadow-blue-950/30'
-                  : 'bg-slate-900/40 border-slate-800/80 hover:bg-slate-900/70 hover:border-slate-700'
+                  ? 'bg-white dark:bg-slate-900 border-blue-600 dark:border-blue-500/80 shadow-md ring-2 ring-blue-500/20'
+                  : 'bg-white/80 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800/80 hover:bg-white dark:hover:bg-slate-900/70 hover:border-slate-300 shadow-sm'
               }`}
             >
               <div className="flex items-center gap-3">
                 <img
                   src={item.avatar}
                   alt={item.name}
-                  className="w-10 h-10 rounded-xl object-cover border border-slate-700"
+                  className="w-10 h-10 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
                 />
                 <div>
-                  <h4 className="text-xs font-bold text-white font-heading">{item.name}</h4>
-                  <p className="text-[10px] text-slate-400 truncate max-w-[140px]">{item.role}</p>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white font-heading">{item.name}</h4>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[140px]">{item.role}</p>
                 </div>
               </div>
               <div className="mt-2.5 flex items-center justify-between text-[10px]">
                 <span className="text-[#ef3838] font-bold truncate max-w-[120px]">{item.outcome}</span>
-                <span className="text-slate-500 shrink-0">{item.communityBatch}</span>
+                <span className="text-slate-500 dark:text-slate-400 shrink-0">{item.communityBatch}</span>
               </div>
             </button>
           ))}

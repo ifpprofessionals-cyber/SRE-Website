@@ -12,111 +12,38 @@ import {
 } from 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
 import { Card3D } from './Card3D';
-
-interface TourStation {
-  id: string;
-  tabLabel: string;
-  badgeLabel: string;
-  title: string;
-  category: string;
-  description: string;
-  features: string[];
-  specs: string;
-  image: string;
-  relevantCourses: string;
-  hotspots: { title: string; desc: string; top: string; left: string }[];
-}
+import { 
+  FALLBACK_STATIONS, 
+  TOUR_SHEET_CSV_URL, 
+  parseTourCSV, 
+  type TourStation 
+} from '../data/tourData';
 
 export const VirtualTour: React.FC = () => {
-  const stations: TourStation[] = [
-    {
-      id: 'motion-lab',
-      tabLabel: 'Biomechanics & Movement Analysis',
-      badgeLabel: 'PRACTICAL LAB 01 • BIOMECHANICS & MOVEMENT',
-      title: 'Understanding Human Movement & Exercise Technique',
-      category: 'Biomechanics & Movement Analysis',
-      description: 'Discover how joint mechanics, muscle actions, movement patterns, and external forces influence exercise technique and physical performance. Learn how biomechanical principles can help fitness professionals assess movement, understand loading strategies, and make informed exercise-programming decisions.',
-      features: [
-        'Functional Anatomy & Joint Mechanics Analysis',
-        'Kinetic Chains & Movement Pattern Optimization',
-        'Resistance Training Biomechanics & Lever Systems',
-        'Video Motion Observation & Technique Breakdown'
-      ],
-      specs: 'Focus: Movement Mechanics & Exercise Form',
-      image: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1200&q=80',
-      relevantCourses: 'Personal Training (CPT) & Biomechanics',
-      hotspots: [
-        { title: 'Joint Mechanics', desc: 'Analyzing joint angles, moment arms, and force vectors during movement', top: '25%', left: '30%' },
-        { title: 'Movement Patterns', desc: 'Assessing kinetic chains, posture, and multi-joint coordination', top: '70%', left: '55%' },
-        { title: 'Exercise Technique', desc: 'Applying biomechanical principles to optimize exercise form and safety', top: '35%', left: '75%' }
-      ]
-    },
-    {
-      id: 'olympic-hall',
-      tabLabel: 'Strength & Conditioning',
-      badgeLabel: 'PRACTICAL LAB 02 • STRENGTH & CONDITIONING',
-      title: 'Strength Training & Athletic Performance',
-      category: 'Strength & Conditioning',
-      description: 'Explore the principles behind effective strength training, power development, and athletic preparation. Understand exercise selection, loading, technique, progressive overload, and recovery, and learn how these factors contribute to structured training programs for different fitness and performance goals.',
-      features: [
-        'Olympic & Power Lifts Coaching Protocols',
-        'Strength, Velocity & Plyometric Progressions',
-        'Training Variables & Progressive Overload Architecture',
-        'Fatigue Management & Workload Periodization'
-      ],
-      specs: 'Focus: Power, Strength & Progressive Overload',
-      image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
-      relevantCourses: 'Strength & Conditioning & CPT',
-      hotspots: [
-        { title: 'Exercise Setup', desc: 'Establishing optimal positioning, stance, and mechanical alignment', top: '65%', left: '35%' },
-        { title: 'Loading Principles', desc: 'Managing resistance, velocity, and progressive overload strategies', top: '45%', left: '70%' }
-      ]
-    },
-    {
-      id: 'metabolic-cart',
-      tabLabel: 'Exercise Physiology',
-      badgeLabel: 'PRACTICAL LAB 03 • EXERCISE PHYSIOLOGY',
-      title: 'Exercise Physiology & Cardiovascular Fitness',
-      category: 'Exercise Physiology',
-      description: 'Understand how the cardiovascular, respiratory, and muscular systems respond to physical activity. Explore aerobic and anaerobic energy systems, exercise intensity, fatigue, recovery, and the physiological principles that guide fitness assessment and training-program design.',
-      features: [
-        'Cardiovascular & Respiratory Dynamics During Exercise',
-        'Aerobic vs Anaerobic Threshold Testing Concepts',
-        'Heart Rate Zone Calibrations & Karvonen Formulas',
-        'Metabolic Conditioning & Active Recovery Design'
-      ],
-      specs: 'Focus: Cardiorespiratory Testing & Energy Systems',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
-      relevantCourses: 'Sports Nutrition & Personal Training',
-      hotspots: [
-        { title: 'Cardiovascular Response', desc: 'Understanding heart rate, breathing dynamics, and physiological effort', top: '30%', left: '48%' },
-        { title: 'Energy Systems', desc: 'Exploring aerobic and anaerobic pathways and fatigue management', top: '60%', left: '25%' }
-      ]
-    },
-    {
-      id: 'body-comp',
-      tabLabel: 'Body Composition & Assessment',
-      badgeLabel: 'PRACTICAL LAB 04 • ANTHROPOMETRIC ASSESSMENT',
-      title: 'Body Composition & Anthropometric Assessment',
-      category: 'Body Composition & Assessment',
-      description: 'Learn how anthropometric measurements and body-composition methods can contribute to fitness assessment and progress monitoring. Explore the principles, appropriate use, and limitations of common assessment techniques while understanding why measurements should always be interpreted in context.',
-      features: [
-        'Skinfold Caliper & Multi-Site Anthropometric Measurement',
-        'Bioelectrical Impedance & Lean Mass Tracking',
-        'Measurement Reliability, Calibration & Client Baselines',
-        'Translating Metrics into Actionable Fitness Roadmaps'
-      ],
-      specs: 'Focus: Anthropometric Screening & Progress Tracking',
-      image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80',
-      relevantCourses: 'CPT, Sports Nutrition & Client Screening',
-      hotspots: [
-        { title: 'Measurement Methods', desc: 'Understanding body composition assessment principles and protocols', top: '50%', left: '60%' }
-      ]
-    }
-  ];
-
+  const [stations, setStations] = useState<TourStation[]>(FALLBACK_STATIONS);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+
+  // Sync Tab 6: Lab Tour Gallery live from Google Sheets
+  useEffect(() => {
+    if (!TOUR_SHEET_CSV_URL) return;
+
+    fetch(TOUR_SHEET_CSV_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to fetch lab tour CSV');
+        return res.text();
+      })
+      .then((csvText) => {
+        const parsed = parseTourCSV(csvText);
+        if (parsed.length > 0) {
+          setStations(parsed);
+          setCurrentIndex(0);
+        }
+      })
+      .catch((err) => {
+        console.warn('Using fallback practical lab stations:', err);
+      });
+  }, []);
 
   // Auto-slide effect every 6 seconds
   useEffect(() => {
@@ -135,10 +62,10 @@ export const VirtualTour: React.FC = () => {
     setCurrentIndex((prev) => (prev - 1 + stations.length) % stations.length);
   };
 
-  const currentStation = stations[currentIndex];
+  const currentStation = stations[currentIndex] || stations[0];
 
   return (
-    <section id="virtual-tour" className="py-24 bg-[#070b16]/40 backdrop-blur-[1px] relative border-t border-slate-800/60 overflow-hidden">
+    <section id="virtual-tour" className="py-24 bg-slate-100/60 dark:bg-[#070b16]/40 backdrop-blur-[2px] relative border-t border-slate-200 dark:border-slate-800/60 overflow-hidden">
       {/* Ambient background glows */}
       <div className="absolute top-1/4 -left-40 w-96 h-96 bg-red-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-40 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
@@ -146,15 +73,15 @@ export const VirtualTour: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-800/60 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-12 p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-transparent backdrop-blur-md border border-white/80 dark:border-transparent shadow-xl dark:shadow-none transition-all">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-950/70 dark:border-blue-800/60 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
             <Compass className="w-3.5 h-3.5 text-[#ef3838]" />
             PRACTICAL LEARNING EXPERIENCE • ANIMATED GALLERY
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight font-heading drop-shadow-sm dark:drop-shadow-md">
             Inside SRE Practical Labs
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
             Explore how exercise science connects with practical fitness training through our interactive practical lab gallery. Discover the stations dedicated to biomechanics, strength and conditioning, exercise physiology, and body composition.
           </p>
         </AnimateOnScroll>
@@ -219,7 +146,7 @@ export const VirtualTour: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
 
               {/* Hotspots */}
-              {currentStation.hotspots.map((spot, i) => (
+              {currentStation.hotspots?.map((spot, i) => (
                 <div
                   key={i}
                   className="absolute transform -translate-x-1/2 -translate-y-1/2 group/spot"
@@ -243,7 +170,7 @@ export const VirtualTour: React.FC = () => {
               ))}
 
               {/* Bottom Specs Pill */}
-              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300 bg-slate-950/85 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-slate-800/80">
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap justify-between items-center gap-2 text-xs text-white bg-slate-950/85 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-slate-700/80 keep-white">
                 <span className="flex items-center gap-1.5 font-medium text-white">
                   <MapPin className="w-3.5 h-3.5 text-[#ef3838] shrink-0" />
                   {currentStation.specs}
@@ -256,27 +183,27 @@ export const VirtualTour: React.FC = () => {
             </div>
 
             {/* Technical Specs & Content (5 Cols) */}
-            <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between space-y-6 bg-slate-900/40">
+            <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between space-y-6 bg-slate-50/90 dark:bg-slate-900/40 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
               <div>
                 <span className="text-[11px] font-bold text-[#ef3838] uppercase tracking-wider block mb-2">
                   {currentStation.badgeLabel}
                 </span>
-                <h3 className="text-2xl font-black text-white font-heading leading-tight">
+                <h3 className="text-2xl font-black text-slate-900 dark:text-white font-heading leading-tight">
                   {currentStation.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-3 font-normal">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-3 font-normal">
                   {currentStation.description}
                 </p>
 
                 {/* Key Learning Areas */}
                 <div className="mt-6 space-y-2.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-blue-400" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />
                     KEY PRACTICAL LAB COMPETENCIES:
                   </h4>
                   {currentStation.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-200">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-200">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -284,9 +211,9 @@ export const VirtualTour: React.FC = () => {
               </div>
 
               {/* Bottom Card Action */}
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
-                <div className="text-xs text-slate-400">
-                  Relevant Courses: <strong className="text-white block sm:inline">{currentStation.relevantCourses}</strong>
+              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  Relevant Courses: <strong className="text-slate-900 dark:text-white block sm:inline">{currentStation.relevantCourses}</strong>
                 </div>
                 <a
                   href="#contact"
@@ -311,18 +238,18 @@ export const VirtualTour: React.FC = () => {
               }}
               className={`p-3 rounded-2xl border text-left transition-all duration-300 flex items-center gap-3 ${
                 currentIndex === idx
-                  ? 'bg-slate-900 border-red-500/70 shadow-lg shadow-red-500/10 scale-[1.02]'
-                  : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 opacity-70 hover:opacity-100'
+                  ? 'bg-white dark:bg-slate-900 border-red-500 shadow-md ring-2 ring-red-500/20 scale-[1.02]'
+                  : 'bg-white/80 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800/80 hover:bg-white hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100 shadow-sm'
               }`}
             >
               <img
                 src={st.image}
                 alt={st.tabLabel}
-                className="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-700"
+                className="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-slate-700"
               />
               <div className="overflow-hidden">
-                <div className="text-[10px] font-mono font-bold text-red-400 uppercase">0{idx + 1} Station</div>
-                <div className="text-xs font-bold text-white truncate">{st.tabLabel}</div>
+                <div className="text-[10px] font-mono font-bold text-red-500 dark:text-red-400 uppercase">0{idx + 1} Station</div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">{st.tabLabel}</div>
               </div>
             </button>
           ))}

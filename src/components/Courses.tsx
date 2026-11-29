@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   GraduationCap, 
   Clock, 
@@ -11,7 +11,7 @@ import {
   Download,
   Languages
 } from 'lucide-react';
-import { COURSES_DATA, type Course } from '../data/coursesData';
+import { COURSES_DATA, COURSES_SHEET_CSV_URL, parseCoursesCSV, type Course } from '../data/coursesData';
 import { CourseModal } from './CourseModal';
 import { AnimateOnScroll } from './AnimateOnScroll';
 import { Card3D } from './Card3D';
@@ -22,8 +22,29 @@ interface CoursesProps {
 }
 
 export const Courses: React.FC<CoursesProps> = ({ onSelectCourseForAdmission, onOpenProspectus }) => {
+  const [coursesList, setCoursesList] = useState<Course[]>(COURSES_DATA);
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+
+  // Sync Courses & Programs live from Google Sheets
+  useEffect(() => {
+    if (!COURSES_SHEET_CSV_URL) return;
+
+    fetch(COURSES_SHEET_CSV_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to fetch courses CSV');
+        return res.text();
+      })
+      .then((csvText) => {
+        const parsed = parseCoursesCSV(csvText);
+        if (parsed.length > 0) {
+          setCoursesList(parsed);
+        }
+      })
+      .catch((err) => {
+        console.warn('Using default courses catalog:', err);
+      });
+  }, []);
 
   const categories = [
     { id: 'all', label: 'All Courses' },
@@ -34,8 +55,8 @@ export const Courses: React.FC<CoursesProps> = ({ onSelectCourseForAdmission, on
   ];
 
   const filteredCourses = activeCategory === 'all'
-    ? COURSES_DATA
-    : COURSES_DATA.filter(c => c.category === activeCategory);
+    ? coursesList
+    : coursesList.filter(c => c.category === activeCategory);
 
   const handleEnrollClick = (courseTitle: string) => {
     onSelectCourseForAdmission(courseTitle);
@@ -53,15 +74,15 @@ export const Courses: React.FC<CoursesProps> = ({ onSelectCourseForAdmission, on
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel-3d text-blue-400 text-xs font-bold uppercase tracking-wider mb-4 shadow-md">
+        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-14 p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-transparent backdrop-blur-md border border-white/80 dark:border-transparent shadow-xl dark:shadow-none transition-all">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel-3d text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4 shadow-md">
             <GraduationCap className="w-4 h-4 text-[#ef3838]" />
             PROFESSIONAL FITNESS EDUCATION
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-heading drop-shadow-md">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight font-heading drop-shadow-sm dark:drop-shadow-md">
             Professional Courses in Fitness & Sports Science
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
             Develop your expertise through structured fitness education built around exercise science, practical application, and professional development. Explore programs designed to strengthen your knowledge of personal training, sports nutrition, strength and conditioning, corrective exercise, and athletic performance.
           </p>
 
@@ -89,7 +110,7 @@ export const Courses: React.FC<CoursesProps> = ({ onSelectCourseForAdmission, on
               className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 ${
                 activeCategory === cat.id
                   ? 'btn-3d-red text-white scale-105'
-                  : 'glass-panel-3d text-slate-300 hover:text-white hover:bg-slate-800/60 shadow-sm'
+                  : 'glass-panel-3d text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 shadow-sm'
               }`}
             >
               {cat.label}
@@ -130,29 +151,29 @@ export const Courses: React.FC<CoursesProps> = ({ onSelectCourseForAdmission, on
                     )}
                   </div>
 
-                  <h3 className="text-xl font-black text-white group-hover:text-blue-300 transition-colors font-heading leading-snug">
+                  <h3 className="text-xl font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors font-heading leading-snug">
                     {course.title}
                   </h3>
 
                   {/* Multilingual Highlight for Active CPT */}
                   {course.languages && course.languages.length > 0 && (
-                    <div className="mt-2.5 p-2.5 rounded-xl bg-blue-950/50 border border-blue-800/60 flex items-center gap-2 text-xs text-blue-200">
-                      <Languages className="w-4 h-4 text-blue-400 shrink-0" />
+                    <div className="mt-2.5 p-2.5 rounded-xl bg-blue-50/90 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 flex items-center gap-2 text-xs text-blue-900 dark:text-blue-200 shadow-sm">
+                      <Languages className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                       <div>
-                        <span className="font-bold text-white">Delivered in 4 Languages:</span>
-                        <div className="text-[11px] text-blue-300 mt-0.5 font-medium">
+                        <span className="font-bold text-slate-900 dark:text-white">Delivered in 4 Languages:</span>
+                        <div className="text-[11px] text-blue-700 dark:text-blue-300 mt-0.5 font-medium">
                           {course.languages.join(' • ')}
                         </div>
                       </div>
                     </div>
                   )}
 
-                  <p className="mt-3 text-slate-300 text-xs sm:text-sm line-clamp-3 leading-relaxed font-normal">
+                  <p className="mt-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm line-clamp-3 leading-relaxed font-normal">
                     {course.description}
                   </p>
 
                   {/* Course Meta with 3D Well styling */}
-                  <div className="mt-5 p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2 text-xs text-slate-300 shadow-inner">
+                  <div className="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-[#ef3838] shrink-0" />
                       <span><strong>Duration:</strong> {course.duration}</span>
@@ -169,12 +190,12 @@ export const Courses: React.FC<CoursesProps> = ({ onSelectCourseForAdmission, on
 
                   {/* Syllabus Modules */}
                   <div className="mt-5">
-                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                    <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                       Key Curriculum Modules:
                     </div>
                     <ul className="space-y-1.5">
                       {course.syllabus.slice(0, 3).map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs text-slate-200">
+                        <li key={i} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#2575dc] shrink-0 mt-0.5" />
                           <span className="line-clamp-1">{item}</span>
                         </li>

@@ -29,8 +29,8 @@ const MainLayout: React.FC = () => {
   return (
     <div className={`min-h-screen font-sans selection:bg-red-500 selection:text-white relative transition-colors duration-500 ${
       theme === 'dark' 
-        ? 'bg-[#111728] text-slate-100' 
-        : 'bg-[#e6ecf4] text-slate-900'
+        ? 'bg-[#0b101d] text-slate-100' 
+        : 'bg-[#f8fafc] text-slate-900'
     }`}>
       {/* Dynamic Parallax Background (Moves dynamically as user slides/scrolls up or down) */}
       <ParallaxBackground />
@@ -38,8 +38,8 @@ const MainLayout: React.FC = () => {
       {/* Auto-Collapsing Top Navigation (Collapses when scrolling down, reveals when scrolling up) */}
       <Navbar />
 
-      {/* Main Single Page Sections (Foreground Layer) */}
-      <main className="flex-grow relative z-10 pt-20 sm:pt-24">
+      {/* Main Single Page Sections (Foreground Layer with ample breathing room) */}
+      <main className="flex-grow relative z-10 pt-28 sm:pt-32 md:pt-36">
         {/* 1. Home / Hero (includes reserved Video Slide Animation showcase stage) */}
         <Hero />
 

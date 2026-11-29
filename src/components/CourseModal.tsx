@@ -14,39 +14,39 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
       <div 
-        className="bg-[#0b1120] border border-slate-700 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+        className="bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-6 bg-slate-900 border-b border-slate-800 flex justify-between items-start">
+        <div className="p-6 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex justify-between items-start">
           <div>
-            <span className="text-xs font-bold text-blue-400 uppercase tracking-widest bg-blue-950/80 px-2.5 py-1 rounded-md border border-blue-800/60 inline-block mb-2">
+            <span className="text-xs font-bold text-blue-800 bg-blue-100 border border-blue-200 dark:text-blue-400 dark:bg-blue-950/80 dark:border-blue-800/60 uppercase tracking-widest px-2.5 py-1 rounded-md inline-block mb-2 shadow-sm">
               {course.badge}
             </span>
-            <h3 className="text-2xl font-bold text-white font-heading">{course.title}</h3>
-            <p className="text-xs text-slate-400 mt-1">Professional Fitness Education | SRE Academy</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white font-heading">{course.title}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Professional Fitness Education | SRE Academy</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto space-y-6 text-slate-300 text-sm">
+        <div className="p-6 overflow-y-auto space-y-6 text-slate-700 dark:text-slate-300 text-sm">
           {/* Quick Specs */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1">
                 <Clock className="w-3.5 h-3.5 text-[#ef3838]" /> Duration
               </div>
-              <div className="font-semibold text-white text-xs sm:text-sm">{course.duration}</div>
+              <div className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm">{course.duration}</div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1.5 mb-1">
                 <MapPin className="w-3.5 h-3.5 text-[#2575dc]" /> Format
               </div>
               <div className="font-semibold text-white text-xs sm:text-sm">{course.mode}</div>

@@ -88,27 +88,27 @@ export const TrainerVerification: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel-3d text-blue-300 text-xs font-bold uppercase tracking-wider mb-4 shadow-md">
+        <AnimateOnScroll animation="fly-in-up" className="text-center max-w-3xl mx-auto mb-14 p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-transparent backdrop-blur-md border border-white/80 dark:border-transparent shadow-xl dark:shadow-none transition-all">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel-3d text-blue-600 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-4 shadow-md">
             <ShieldCheck className="w-4 h-4 text-[#ef3838]" />
             SRE FITNESS ACADEMY • CREDENTIAL VERIFICATION
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-heading drop-shadow-md">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight font-heading drop-shadow-sm dark:drop-shadow-md">
             Verify Trainer
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="mt-4 text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
             Verify a fitness professional&apos;s credentials issued or recorded by SRE Fitness Academy. Check available certificate details and credential status to make more informed decisions when choosing a trainer.
           </p>
 
           {/* Verification Portal Status Badge */}
-          <div className="mt-5 inline-flex items-center gap-2 text-xs px-4 py-1.5 rounded-full glass-panel-3d text-slate-300 shadow-sm">
-            <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
-            <span className="font-medium">
+          <div className="mt-5 inline-flex items-center gap-2 text-xs px-4 py-1.5 rounded-full glass-panel-3d text-slate-700 dark:text-slate-300 shadow-sm">
+            <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <span className="font-semibold dark:font-medium">
               {sheetLoaded
                 ? `Credential Verification Portal (${trainers.length} Records Synced)`
                 : `Credential Verification Portal`}
             </span>
-            {isLoadingSheet && <RefreshCw className="w-3.5 h-3.5 text-blue-400 animate-spin" />}
+            {isLoadingSheet && <RefreshCw className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400 animate-spin" />}
           </div>
         </AnimateOnScroll>
 
@@ -150,7 +150,7 @@ export const TrainerVerification: React.FC = () => {
                   const cert = trainers[0]?.certificateNo || 'SRE-CPT-2024-001082';
                   handleQuickSelect(cert);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-blue-300 font-semibold transition-colors shadow-sm"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-blue-700 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-blue-300 font-semibold transition-colors shadow-sm border border-slate-200 dark:border-slate-700"
               >
                 Enter a certificate ID
               </button>
@@ -160,22 +160,22 @@ export const TrainerVerification: React.FC = () => {
                   const name = trainers[0]?.name || 'Vikramaditya Roy';
                   handleQuickSelect(name);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-blue-300 font-semibold transition-colors shadow-sm"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-blue-700 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-blue-300 font-semibold transition-colors shadow-sm border border-slate-200 dark:border-slate-700"
               >
                 Search by trainer name
               </button>
               <button
                 type="button"
                 onClick={() => setShowHelp(!showHelp)}
-                className="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-semibold transition-colors shadow-sm"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-300 font-semibold transition-colors shadow-sm border border-slate-200 dark:border-slate-700"
               >
                 View verification help
               </button>
             </div>
 
             {showHelp && (
-              <div className="mt-3 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 text-xs text-slate-300 leading-relaxed">
-                <strong className="text-white block mb-1">Verification Assistance:</strong>
+              <div className="mt-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 leading-relaxed shadow-sm">
+                <strong className="text-slate-950 dark:text-white block mb-1">Verification Assistance:</strong>
                 Enter the exact Certificate ID (e.g. SRE-CPT-2024-001082) or the trainer&apos;s full legal name as recorded. If you require manual institutional verification or encounter any issues, please contact the SRE Fitness Academy credential desk.
               </div>
             )}
@@ -233,7 +233,7 @@ export const TrainerVerification: React.FC = () => {
                 {/* Trainer Profile Card Layout */}
                 <div className="pt-7 grid grid-cols-1 md:grid-cols-3 gap-7 items-start">
                   {/* Avatar and Key Badges */}
-                  <div className="flex flex-col items-center text-center p-5 rounded-3xl bg-slate-950/80 border border-slate-800 shadow-inner">
+                  <div className="flex flex-col items-center text-center p-5 rounded-3xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
                     <div className="relative">
                       <img
                         src={matchedTrainer.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'}
@@ -244,12 +244,12 @@ export const TrainerVerification: React.FC = () => {
                         <ShieldCheck className="w-4 h-4" />
                       </div>
                     </div>
-                    <h3 className="text-xl font-black text-white mt-4 font-heading">{matchedTrainer.name}</h3>
+                    <h3 className="text-xl font-black text-slate-900 dark:text-white mt-4 font-heading">{matchedTrainer.name}</h3>
                     <p className="text-xs text-[#ef3838] font-mono mt-1 font-black">
                       Certificate ID: {matchedTrainer.certificateNo || matchedTrainer.id}
                     </p>
                     {matchedTrainer.location && (
-                      <p className="text-xs text-slate-300 flex items-center gap-1.5 mt-2 font-medium">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mt-2 font-medium">
                         <MapPin className="w-3.5 h-3.5 text-slate-500" />
                         {matchedTrainer.location}
                       </p>
@@ -259,53 +259,53 @@ export const TrainerVerification: React.FC = () => {
                   {/* Academic Credentials & Details */}
                   <div className="md:col-span-2 space-y-4">
                     <div>
-                      <span className="text-[11px] uppercase font-bold text-slate-400 tracking-wider">
+                      <span className="text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
                         Conferred Credential
                       </span>
-                      <h4 className="text-xl font-black text-white mt-1 font-heading">
+                      <h4 className="text-xl font-black text-slate-900 dark:text-white mt-1 font-heading">
                         {matchedTrainer.credential}
                       </h4>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-                      <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 shadow-inner">
-                        <div className="text-[10px] text-slate-400 font-bold uppercase">Certificate ID</div>
-                        <div className="text-xs sm:text-sm font-bold text-white font-mono mt-0.5">
+                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Certificate ID</div>
+                        <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-mono mt-0.5">
                           {matchedTrainer.certificateNo || matchedTrainer.id}
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 shadow-inner">
-                        <div className="text-[10px] text-slate-400 font-bold uppercase">Date Issued</div>
-                        <div className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Date Issued</div>
+                        <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">
                           {matchedTrainer.issueDate}
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 shadow-inner">
-                        <div className="text-[10px] text-slate-400 font-bold uppercase">Validity</div>
+                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Validity</div>
                         <div className="text-xs sm:text-sm font-bold text-[#2575dc] mt-0.5">
                           {matchedTrainer.validThrough || 'No expiry specified'}
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 shadow-inner">
-                        <div className="text-[10px] text-slate-400 font-bold uppercase">Assessment Status</div>
-                        <div className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Assessment Status</div>
+                        <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">
                           {matchedTrainer.grade || 'Passed / Completed'}
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 shadow-inner">
-                        <div className="text-[10px] text-slate-400 font-bold uppercase">Practical Requirement</div>
-                        <div className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Practical Requirement</div>
+                        <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">
                           {matchedTrainer.practicumHours ? `${matchedTrainer.practicumHours}` : 'Completed'}
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 shadow-inner">
-                        <div className="text-[10px] text-slate-400 font-bold uppercase">Additional Credentials</div>
-                        <div className="text-xs sm:text-sm font-bold text-emerald-400 mt-0.5">
+                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Additional Credentials</div>
+                        <div className="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
                           {matchedTrainer.additionalCredentials || 'Not Available'}
                         </div>
                       </div>
@@ -313,14 +313,14 @@ export const TrainerVerification: React.FC = () => {
 
                     {/* Coaching Domains */}
                     <div className="pt-2">
-                      <span className="text-[11px] uppercase font-bold text-slate-400 tracking-wider block mb-2">
+                      <span className="text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider block mb-2">
                         Authorized Coaching Domains
                       </span>
                       <div className="flex flex-wrap gap-2">
                         {matchedTrainer.specializations.map((spec, i) => (
                           <span
                             key={i}
-                            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 shadow-sm"
+                            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-slate-800/90 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm"
                           >
                             {spec}
                           </span>

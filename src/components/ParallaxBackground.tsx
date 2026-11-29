@@ -94,15 +94,15 @@ export const ParallaxBackground: React.FC = () => {
                 ? 'opacity-85 brightness-105 contrast-125 saturate-135'
                 : 'opacity-70 brightness-100 contrast-120 saturate-130'
               : isScrolling
-                ? 'opacity-65 brightness-95 contrast-135 saturate-125'
-                : 'opacity-55 brightness-90 contrast-130 saturate-120'
+                ? 'opacity-65 brightness-115 contrast-105 saturate-125'
+                : 'opacity-55 brightness-110 contrast-100 saturate-120'
           }`}
         />
 
         {/* Dynamic Scanline & Kinetic Hex Grid for Fitness & Science Education */}
         <div 
           className={`absolute inset-0 pointer-events-none mix-blend-overlay ${
-            theme === 'dark' ? 'opacity-25' : 'opacity-15'
+            theme === 'dark' ? 'opacity-25' : 'opacity-20'
           }`}
           style={{
             backgroundImage: `radial-gradient(rgba(37, 117, 220, 0.3) 1px, transparent 1px)`,
@@ -130,13 +130,13 @@ export const ParallaxBackground: React.FC = () => {
       {/* Dual Dynamic Bicolor Volumetric Lighting (Red & Royal Blue) */}
       <div 
         className={`absolute top-1/4 -left-32 w-[42rem] h-[42rem] rounded-full blur-[170px] will-change-transform transition-opacity duration-500 ${
-          theme === 'dark' ? 'bg-red-600/25' : 'bg-red-500/15'
+          theme === 'dark' ? 'bg-red-600/25' : 'bg-red-500/20'
         }`}
         style={{ transform: `translate3d(0, ${scrollProgress * 240}px, 0)` }}
       />
       <div 
         className={`absolute top-2/3 -right-32 w-[42rem] h-[42rem] rounded-full blur-[180px] will-change-transform transition-opacity duration-500 ${
-          theme === 'dark' ? 'bg-blue-600/28' : 'bg-blue-500/18'
+          theme === 'dark' ? 'bg-blue-600/28' : 'bg-blue-500/22'
         }`}
         style={{ transform: `translate3d(0, -${scrollProgress * 260}px, 0)` }}
       />
@@ -149,8 +149,8 @@ export const ParallaxBackground: React.FC = () => {
         </>
       ) : (
         <>
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-100/40 via-white/20 to-slate-100/50 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(226,232,240,0.55)_100%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-50/75 via-white/55 to-slate-50/80 pointer-events-none backdrop-blur-[1px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.45)_0%,rgba(241,245,249,0.85)_100%)] pointer-events-none" />
         </>
       )}
     </div>
